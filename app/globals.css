@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --val-red: #FF4655;
+  --val-red-glow: rgba(255, 70, 85, 0.5);
+  --val-red-subtle: rgba(255, 70, 85, 0.08);
+  --val-bg: #0D0D0D;
+  --val-elevated: #151515;
+  --val-white: #FFFBF5;
+  --val-muted: #6B7280;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--val-bg);
+  color: var(--val-white);
+  font-family: 'Chakra Petch', sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(255, 70, 85, 0.3);
+  color: #FFFBF5;
+}
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--val-bg); }
+::-webkit-scrollbar-thumb { background: var(--val-red); }
+
+@layer components {
+  /* Glassmorphism card */
+  .glass-card {
+    background: rgba(13, 13, 13, 0.65);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 70, 85, 0.12);
+  }
+
+  /* Valorant-style diagonal corner cut */
+  .val-clip {
+    clip-path: polygon(
+      0 0,
+      calc(100% - 14px) 0,
+      100% 14px,
+      100% 100%,
+      14px 100%,
+      0 calc(100% - 14px)
+    );
+  }
+
+  .val-clip-sm {
+    clip-path: polygon(
+      0 0,
+      calc(100% - 7px) 0,
+      100% 7px,
+      100% 100%,
+      7px 100%,
+      0 calc(100% - 7px)
+    );
+  }
+
+  .val-clip-btn {
+    clip-path: polygon(
+      0 0,
+      calc(100% - 10px) 0,
+      100% 10px,
+      100% 100%,
+      10px 100%,
+      0 calc(100% - 10px)
+    );
+  }
+
+  /* Neon text glow */
+  .neon-text {
+    text-shadow:
+      0 0 8px rgba(255, 70, 85, 1),
+      0 0 20px rgba(255, 70, 85, 0.7),
+      0 0 40px rgba(255, 70, 85, 0.4),
+      0 0 80px rgba(255, 70, 85, 0.15);
+  }
+
+  /* Section label */
+  .section-label {
+    @apply text-val-red font-heading text-xs tracking-[0.35em] uppercase;
+  }
+
+  /* Horizontal rule with red fade */
+  .val-divider {
+    @apply flex items-center justify-center gap-4 mt-5;
+  }
+
+  /* Scanline overlay */
+  .scanlines::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      rgba(0, 0, 0, 0.022) 3px,
+      rgba(0, 0, 0, 0.022) 4px
+    );
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  /* Moving scan beam for gallery cards */
+  .scan-beam {
+    animation: scanBeam 3.5s linear infinite;
+  }
+}
+
+@keyframes scanBeam {
+  0%   { transform: translateY(-10px); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateY(calc(100% + 10px)); opacity: 0; }
+}
